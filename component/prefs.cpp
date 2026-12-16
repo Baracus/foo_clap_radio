@@ -56,6 +56,7 @@ public:
                                parent, nullptr, core_api::get_my_instance(), this);
         font_ = HFONT(SendMessageW(parent, WM_GETFONT, 0, 0));
         build();
+        dark_.AddDialogWithControls(wnd_);  // follow foobar2000's dark mode
         load_values(false);
         loading_ = false;
     }
@@ -90,6 +91,7 @@ private:
             if (msg == WM_COMMAND && HIWORD(wp) == EN_CHANGE) self->cb_->on_state_changed();
             if (msg == WM_HSCROLL) self->cb_->on_state_changed();
         }
+        if (msg == WM_ERASEBKGND && erase_themed(h, HDC(wp))) return 1;
         if (msg == WM_DESTROY) SetWindowLongPtrW(h, GWLP_USERDATA, 0);
         return DefWindowProcW(h, msg, wp, lp);
     }
@@ -123,7 +125,8 @@ private:
         mk(L"STATIC", L"Only pick tracks matching this query (foobar2000 syntax, empty = whole library):",
            SS_LEFT | SS_NOPREFIX, 0, 4, y, 520, 18);
         y += 21;
-        filter_ = mk(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, 4, y, 516, 22);
+        const int full = 456;  // fits the preferences page at any DPI (the page is ~465 dialog-scaled units wide)
+        filter_ = mk(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, 4, y, full, 22);
         SendMessageW(filter_, EM_SETCUEBANNER, TRUE, LPARAM(L"e.g. NOT GENRE HAS christmas   or   %length_seconds% LESS 600"));
         y += 34;
         const auto s = Analyzer::get().snapshot();
@@ -132,7 +135,7 @@ private:
                                           s.db_ok < 0 ? 0 : s.db_ok, s.db_failed < 0 ? 0 : s.db_failed,
                                           ix ? ix->ix.size() : 0);
         status += L"\r\nData folder: " + data_dir().wstring();
-        mk(L"STATIC", status.c_str(), SS_LEFT | SS_NOPREFIX, 0, 4, y, 520, 36);
+        mk(L"STATIC", status.c_str(), SS_LEFT | SS_NOPREFIX, 0, 4, y, full, 36);
     }
 
     void load_values(bool defaults) {
@@ -168,6 +171,7 @@ private:
     int dpi_ = 96;
     bool loading_ = true;
     std::vector<NumField> fields_;
+    fb2k::CCoreDarkModeHooks dark_;
 };
 
 class clap_prefs : public preferences_page_v3 {

@@ -1,6 +1,9 @@
 #pragma once
 // Shared helpers for the foobar2000 component: profile paths, UTF-8 conversion, logging.
 #include <foobar2000/SDK/foobar2000.h>
+#include <foobar2000/SDK/coreDarkMode.h>
+
+#include <memory>
 
 #include <filesystem>
 #include <string>
@@ -27,5 +30,9 @@ void log(const std::string& msg);
 void log_failed(const std::string& path, const std::string& error);
 
 std::string format_duration(double seconds);  // "2 h 05 min", "4 min 10 s"
+
+// WM_ERASEBKGND for our plain Win32 windows: paints the background with the brush foobar2000's dark mode hooks
+// return for WM_CTLCOLORDLG (falls back to the system face colour), so the window follows the dark theme.
+bool erase_themed(HWND wnd, HDC dc);
 
 }  // namespace clapradio

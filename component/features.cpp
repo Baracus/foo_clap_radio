@@ -195,6 +195,7 @@ std::atomic<bool> g_prompt_busy{false};
 bool g_quitting = false;
 HWND g_dlg = nullptr, g_edit, g_len, g_status, g_ok;
 HFONT g_font = nullptr;
+std::unique_ptr<fb2k::CCoreDarkModeHooks> g_prompt_dark;
 enum { IdOk = 201, IdCancelBtn };
 
 void finish_prompt(const std::string& text, std::vector<float> emb, const std::string& error) {
@@ -303,6 +304,9 @@ LRESULT CALLBACK prompt_proc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 DestroyWindow(h);
                 return 0;
             }
+            break;
+        case WM_ERASEBKGND:
+            if (erase_themed(h, HDC(wp))) return 1;
             break;
         case WM_CLOSE: DestroyWindow(h); return 0;
         case WM_DESTROY:
@@ -424,6 +428,8 @@ void show_prompt_dialog() {
                             nullptr);
     if (!g_dlg) return;
     modeless_dialog_manager::g_add(g_dlg);
+    g_prompt_dark = std::make_unique<fb2k::CCoreDarkModeHooks>();
+    g_prompt_dark->AddDialogWithControls(g_dlg);
     ShowWindow(g_dlg, SW_SHOWNORMAL);
     SetFocus(g_edit);
 }

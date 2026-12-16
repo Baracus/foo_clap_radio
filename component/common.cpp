@@ -83,6 +83,15 @@ void log_failed(const std::string& path, const std::string& error) {
     f << stamp() << "\t" << path << "\t" << error << "\n";
 }
 
+bool erase_themed(HWND wnd, HDC dc) {
+    HBRUSH br = HBRUSH(SendMessageW(wnd, WM_CTLCOLORDLG, WPARAM(dc), LPARAM(wnd)));
+    if (!br) br = GetSysColorBrush(COLOR_BTNFACE);
+    RECT rc{};
+    GetClientRect(wnd, &rc);
+    FillRect(dc, &rc, br);
+    return true;
+}
+
 std::string format_duration(double s) {
     if (s < 0 || s > 1e7) return "?";
     const long long t = (long long)(s + 0.5);

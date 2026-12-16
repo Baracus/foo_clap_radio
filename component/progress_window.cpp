@@ -16,6 +16,7 @@ constexpr wchar_t kClass[] = L"foo_clap_radio_progress";
 enum { IdPause = 101, IdCancel, IdClose, IdTimer = 1 };
 
 HWND g_wnd = nullptr;
+std::unique_ptr<fb2k::CCoreDarkModeHooks> g_dark;
 HFONT g_font = nullptr;
 UINT screen_dpi() {  // the SDK targets Windows 7, so no per-monitor DPI API
     HDC dc = GetDC(nullptr);
@@ -109,6 +110,9 @@ LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 case IDCANCEL: DestroyWindow(h); return 0;
             }
             break;
+        case WM_ERASEBKGND:
+            if (erase_themed(h, HDC(wp))) return 1;
+            break;
         case WM_CLOSE: DestroyWindow(h); return 0;
         case WM_DESTROY:
             KillTimer(h, IdTimer);
@@ -154,6 +158,8 @@ void show_progress_window() {
                             owner, nullptr, core_api::get_my_instance(), nullptr);
     if (!g_wnd) return;
     modeless_dialog_manager::g_add(g_wnd);
+    g_dark = std::make_unique<fb2k::CCoreDarkModeHooks>();
+    g_dark->AddDialogWithControls(g_wnd);
     update();
     ShowWindow(g_wnd, SW_SHOWNORMAL);
 }
