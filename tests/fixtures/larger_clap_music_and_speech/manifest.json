@@ -1,0 +1,508 @@
+{
+ "model": "195c3a3e68faebb3e2088b9a79e79b43ddbda76b",
+ "sampling_rate": 48000,
+ "clips": [
+  {
+   "name": "clip00",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 44100,
+   "source_channels": 2,
+   "src_offset_s": 0.5,
+   "origin": "source: 00_piano.wav"
+  },
+  {
+   "name": "clip01",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 48000,
+   "source_channels": 2,
+   "src_offset_s": 0.5,
+   "origin": "source: 01_rock.wav"
+  },
+  {
+   "name": "clip02",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 44100,
+   "source_channels": 2,
+   "src_offset_s": 0.5,
+   "origin": "source: 02_techno.wav"
+  },
+  {
+   "name": "clip03",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 96000,
+   "source_channels": 2,
+   "src_offset_s": 0.5,
+   "origin": "source: 03_strings.wav"
+  },
+  {
+   "name": "clip04",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 44100,
+   "source_channels": 1,
+   "src_offset_s": 0.5,
+   "origin": "source: 04_voice.wav"
+  },
+  {
+   "name": "clip05",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 32000,
+   "source_channels": 1,
+   "src_offset_s": 0.5,
+   "origin": "source: 05_ambient.wav"
+  },
+  {
+   "name": "clip06",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "source_rate": 88200,
+   "source_channels": 2,
+   "src_offset_s": 0.5,
+   "origin": "source: 06_jazz.wav"
+  },
+  {
+   "name": "clip07",
+   "samples": 153600,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "origin": "synthetic: 3.2 s tone + noise (repeatpad)"
+  },
+  {
+   "name": "clip08",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "origin": "synthetic: silence"
+  },
+  {
+   "name": "clip09",
+   "samples": 480000,
+   "mel_shape": [
+    1001,
+    64
+   ],
+   "emb_dim": 512,
+   "origin": "synthetic: log sweep 30 Hz - 16 kHz"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "prompt00",
+   "text": "jazz",
+   "ids": [
+    0,
+    267,
+    7706,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt01",
+   "text": "Calm piano music for a rainy evening",
+   "ids": [
+    0,
+    15117,
+    119,
+    13305,
+    930,
+    13,
+    10,
+    19794,
+    1559,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt02",
+   "text": "aggressive heavy metal with distorted guitars and double bass drums",
+   "ids": [
+    0,
+    35844,
+    2016,
+    4204,
+    19,
+    30587,
+    29589,
+    8,
+    1457,
+    9590,
+    21072,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt03",
+   "text": "upbeat 80s synth-pop",
+   "ids": [
+    0,
+    658,
+    13825,
+    1812,
+    29,
+    38668,
+    12,
+    15076,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt04",
+   "text": "lo-fi hip hop beats to study to",
+   "ids": [
+    0,
+    4082,
+    12,
+    9169,
+    6605,
+    13591,
+    13410,
+    7,
+    892,
+    7,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt05",
+   "text": "a slow, sad song with a female singer",
+   "ids": [
+    0,
+    102,
+    2635,
+    6,
+    5074,
+    2214,
+    19,
+    10,
+    2182,
+    3250,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt06",
+   "text": "Dutch folk songs",
+   "ids": [
+    0,
+    40877,
+    13134,
+    3686,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt07",
+   "text": "music like Radiohead's OK Computer",
+   "ids": [
+    0,
+    28400,
+    101,
+    4611,
+    3628,
+    18,
+    4954,
+    16772,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt08",
+   "text": "minimal techno at 128 BPM",
+   "ids": [
+    0,
+    4691,
+    16980,
+    40385,
+    23,
+    13950,
+    163,
+    5683,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt09",
+   "text": "baroque harpsichord & strings",
+   "ids": [
+    0,
+    4901,
+    139,
+    3407,
+    12280,
+    3275,
+    1725,
+    3109,
+    359,
+    22052,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt10",
+   "text": "Brazilian bossa nova with nylon guitar",
+   "ids": [
+    0,
+    31004,
+    811,
+    3504,
+    102,
+    117,
+    3952,
+    19,
+    38874,
+    8669,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt11",
+   "text": "ambient drone, no drums",
+   "ids": [
+    0,
+    3146,
+    4843,
+    8678,
+    6,
+    117,
+    21072,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt12",
+   "text": "café jazz — smooth saxophone",
+   "ids": [
+    0,
+    438,
+    2001,
+    1140,
+    11057,
+    93,
+    6921,
+    31365,
+    25999,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt13",
+   "text": "Björk-style experimental electronic pop",
+   "ids": [
+    0,
+    387,
+    267,
+    17920,
+    330,
+    12,
+    5827,
+    14073,
+    5175,
+    3495,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt14",
+   "text": "J-pop アニメ opening theme",
+   "ids": [
+    0,
+    863,
+    12,
+    15076,
+    1437,
+    49017,
+    49464,
+    49578,
+    1273,
+    4782,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt15",
+   "text": "    extra   spaces\tand\ttabs   ",
+   "ids": [
+    0,
+    1437,
+    1437,
+    1437,
+    1823,
+    1437,
+    1437,
+    5938,
+    50117,
+    463,
+    50117,
+    34108,
+    29,
+    1437,
+    1437,
+    1437,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt16",
+   "text": "UPPERCASE PUNK ROCK!!!",
+   "ids": [
+    0,
+    9673,
+    21260,
+    347,
+    24199,
+    221,
+    4154,
+    530,
+    30448,
+    16506,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt17",
+   "text": "don't stop me now, it's 1979",
+   "ids": [
+    0,
+    7254,
+    75,
+    912,
+    162,
+    122,
+    6,
+    24,
+    18,
+    12330,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt18",
+   "text": "reggae with heavy dub bass 🎶",
+   "ids": [
+    0,
+    241,
+    6149,
+    4791,
+    19,
+    2016,
+    30180,
+    9590,
+    8103,
+    12736,
+    19002,
+    2
+   ],
+   "emb_dim": 512
+  },
+  {
+   "name": "prompt19",
+   "text": "a very long description of a piece of orchestral film music with brass fanfares, soaring strings, choir, timpani rolls and a big emotional climax that builds slowly over several minutes before fading out quietly",
+   "ids": [
+    0,
+    102,
+    182,
+    251,
+    8194,
+    9,
+    10,
+    2125,
+    9,
+    30062,
+    620,
+    7085,
+    822,
+    930,
+    19,
+    20535,
+    2378,
+    506,
+    5347,
+    6,
+    15447,
+    22052,
+    6,
+    18558,
+    6,
+    15679,
+    642,
+    1543,
+    12357,
+    8,
+    10,
+    380,
+    3722,
+    29885,
+    14,
+    12095,
+    5764,
+    81,
+    484,
+    728,
+    137,
+    25189,
+    66,
+    11034,
+    2
+   ],
+   "emb_dim": 512
+  }
+ ],
+ "tokenizer_max_length": 512
+}

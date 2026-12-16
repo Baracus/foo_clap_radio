@@ -1,0 +1,15 @@
+﻿.venv/
+build/
+work/
+models/*
+!models/README.md
+third_party/onnxruntime-dml/
+third_party/directml/
+third_party/dr_libs/
+third_party/r8brain/
+third_party/nlohmann/
+__pycache__/
+logs/
+third_party/sqlite/
+third_party/catch2/
+third_party/foobar2000_sdk/
