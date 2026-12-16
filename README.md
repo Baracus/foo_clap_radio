@@ -64,8 +64,6 @@ Go to **Library > CLAP Radio > Playlist from description…**, type what you wan
 
 Find these under Preferences > Tools > CLAP Radio:
 
-![Settings page](docs/images/settings.png)
-
 | Setting | Default | What it does |
 |---|---|---|
 | Adventurousness | middle | Familiar sticks to the closest matches; adventurous picks more freely |
