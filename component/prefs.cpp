@@ -65,7 +65,8 @@ public:
     }
 
     t_uint32 get_state() override {
-        t_uint32 s = preferences_state::resettable;
+        // dark_mode_supported: without it foobar2000 switches the whole Preferences dialog to light while this page shows
+        t_uint32 s = preferences_state::resettable | preferences_state::dark_mode_supported;
         if (changed()) s |= preferences_state::changed;
         return s;
     }
