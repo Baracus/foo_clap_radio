@@ -1,17 +1,25 @@
 # CLAP Radio for foobar2000
 
-A foobar2000 component (64-bit) that makes playlists based on how your music *sounds*, not on its tags. There are two ways to make a playlist:
+A foobar2000 component (64-bit) that makes playlists based on how your music *sounds*. There are two ways to make a playlist:
 
-- **From a song.** Right-click one or more tracks and choose *Start CLAP Radio* for an endless radio that adapts when you skip, or *Playlist like these* for a playlist of tracks that sound like your selection.
+- **From a song.** Right-click one or more tracks and choose:
+  - *Start CLAP Radio* for an endless radio that adapts when you skip 
+  - *Playlist like these* for a playlist of tracks that sound like your selection.
 - **From text.** Describe what you want to hear, for example "melancholic piano with soft strings", and get a playlist of the tracks in your library that match best.
 
 ![Playlist from description](docs/images/description.png)
 
 Everything runs on your own PC. The analysis uses your GPU (any DirectX 12 card) and runs in the background while you listen.
 
+## Install
+
+1. In foobar2000, go to File > Preferences > Components > Install… and pick `foo_clap_radio-<version>.fb2k-component`.
+2. Restart foobar2000.
+3. Run **Library > CLAP Radio > Analyse library**. This downloads the model the first time, then analyses every Media Library track in the background. You can pause or cancel it, and it resumes after a restart. New and changed tracks are picked up automatically.
+
 ## How it works
 
-CLAP Radio uses **CLAP** (Contrastive Language-Audio Pretraining), a model from LAION that places audio and text in the same space. For every track it analyses a few short clips and stores one 512-number "fingerprint" (an embedding). Tracks that sound alike get fingerprints that are close together. A text description is turned into a fingerprint the same way, so it can be compared directly with your tracks.
+CLAP Radio uses CLAP (Contrastive Language-Audio Pretraining), a model from LAION that places audio and text in the same space. For every track it analyses a few short clips and stores one 512-number  embedding. Tracks that sound alike get fingerprints that are close together. A text description is turned into a fingerprint the same way, so it can be compared directly with your tracks.
 
 - Model: `larger_clap_music_and_speech` (Apache-2.0), using the ONNX export by Xenova.
 - Runs on ONNX Runtime with DirectML, so any DirectX 12 GPU works. If no GPU is available, it falls back to the CPU.
@@ -20,14 +28,6 @@ CLAP Radio uses **CLAP** (Contrastive Language-Audio Pretraining), a model from 
 ### Model download
 
 The model is not included in the component. The first time you analyse, it is downloaded from Hugging Face (`huggingface.co/Xenova/larger_clap_music_and_speech`, about 750 MB). The download is pinned to a fixed commit, and each file is checked against a SHA-256 hash. An interrupted download resumes where it stopped. Files go to `<foobar profile>\foo_clap_radio\models\`.
-
-## Install
-
-1. In foobar2000, go to File > Preferences > Components > Install… and pick `foo_clap_radio-<version>.fb2k-component`.
-2. Restart foobar2000.
-3. Run **Library > CLAP Radio > Analyse library**. This downloads the model the first time, then analyses every Media Library track in the background. You can pause or cancel it, and it resumes after a restart. New and changed tracks are picked up automatically.
-
-Upgrading from "Sonic radio" (0.5.0 or earlier): remove Sonic radio under Preferences > Components first and restart, then install CLAP Radio. Your analysed tracks and settings are kept.
 
 ## The database
 
@@ -95,6 +95,8 @@ cmake --build build
 The build output is `build\foo_clap_radio.fb2k-component`.
 
 To run the unit tests, first run `tools\fetch_deps.ps1 -Models`, which exports the ONNX models to `models\`. Then run `build\clap-radio-tests.exe`. The tests compare the C++ code against reference outputs from the original PyTorch model. The reference files are in `tests\fixtures`, and `tools\fixtures\make_fixtures.py` regenerates them from synthetic audio (`make_synth_sources.py`), so the repo contains no real music.
+
+Binary relases will be added at a later moment. 
 
 ## Credits
 
